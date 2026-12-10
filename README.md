@@ -18,14 +18,25 @@ Provider `0.2.1` · Contract `cdt-engineer-v1-alpha7` · 19 MCP tools.
 
 ## Quickstart / MCP Client Configuration
 
+The provider is **not published on PyPI** — install it from a versioned
+checkout (or a release wheel) into its own environment, then point the MCP
+client at the installed `cdt-engineer` binary:
+
+```bash
+git clone https://github.com/SlncTrZ/CDT_Engineer.git
+cd CDT_Engineer
+git checkout v.0.2.1
+python -m pip install .
+```
+
 ### Claude Desktop (`claude_desktop_config.json`)
 
 ```json
 {
   "mcpServers": {
     "cdt-engineer": {
-      "command": "uvx",
-      "args": ["cdt-engineer-provider"]
+      "command": "/path/to/venv/bin/cdt-engineer",
+      "args": []
     }
   }
 }
@@ -37,12 +48,16 @@ Provider `0.2.1` · Contract `cdt-engineer-v1-alpha7` · 19 MCP tools.
 {
   "mcpServers": {
     "cdt-engineer": {
-      "command": "uvx",
-      "args": ["cdt-engineer-provider"]
+      "command": "/path/to/venv/bin/cdt-engineer",
+      "args": []
     }
   }
 }
 ```
+
+Replace `/path/to/venv/bin` with the environment where you installed the
+package. For HTTP transport, set `CDT_ENGINEER_AUTH_TOKEN` in the client
+environment; the provider refuses HTTP without a token.
 
 ---
 

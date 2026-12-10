@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Bounded AutoCAD drafting smoke; does not certify engineering/native acceptance.
+WARNING: live script — reads the real AutoCAD auth-token file (DPAPI) and drives
+the real CAD bridge. Do not run on a deploy node; opt in with CDT_ENGINEER_ALLOW_LIVE_RUN=1.
 Wing: code | Topic: autocad-live-execution | Updated: 2026-10-06 16:03 (Asia/Ho_Chi_Minh)
 """
 
@@ -274,6 +276,18 @@ async def execute_autocad_smoke() -> dict[str, Any]:
         return evidence_report
 
 
+def _require_live_run_opt_in() -> None:
+    """Refuse accidental live runs: this script reads a real AutoCAD auth-token
+    file and drives a real CAD bridge. Run only deliberately, on the designated
+    machine, with CDT_ENGINEER_ALLOW_LIVE_RUN=1 in the environment."""
+    if os.environ.get("CDT_ENGINEER_ALLOW_LIVE_RUN") != "1":
+        raise SystemExit(
+            "Refusing live AutoCAD run: set CDT_ENGINEER_ALLOW_LIVE_RUN=1 only when "
+            "you intend to drive the real bridge with a real auth token."
+        )
+
+
 if __name__ == "__main__":
+    _require_live_run_opt_in()
     rep = asyncio.run(execute_autocad_smoke())
     print("FINAL RESULT:", rep["verdict"])

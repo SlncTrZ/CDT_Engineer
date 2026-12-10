@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Live planner -> SketchUp -> oracle end-to-end runner (ENG-R03).
+WARNING: live script — reads the real SketchUp bridge token file and drives
+the real bridge. Do not run on a deploy node; opt in with CDT_ENGINEER_ALLOW_LIVE_RUN=1.
 
 Wing: code | Topic: live-e2e | Updated: 2026-09-17
 
@@ -26,7 +28,7 @@ import json
 import os
 import secrets
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,7 +161,7 @@ async def main_async(args) -> int:
             results.append(await _run_case(case_id, args.unit, args.tolerance_mm, args.dump_raw))
         except Exception as exc:  # noqa: BLE001 - evidence must record failures
             results.append({"case_id": case_id, "error": f"{type(exc).__name__}: {exc}"})
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
     evidence_path = EVIDENCE_DIR / f"live_e2e_evidence_{stamp}.json"
     evidence_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
@@ -177,7 +179,19 @@ async def main_async(args) -> int:
     return 0
 
 
+def _require_live_run_opt_in() -> None:
+    """Refuse accidental live runs: this script reads the real SketchUp bridge
+    token file and drives the real bridge. Run only deliberately, on the
+    designated machine, with CDT_ENGINEER_ALLOW_LIVE_RUN=1 in the environment."""
+    if os.environ.get("CDT_ENGINEER_ALLOW_LIVE_RUN") != "1":
+        raise SystemExit(
+            "Refusing live SketchUp run: set CDT_ENGINEER_ALLOW_LIVE_RUN=1 only when "
+            "you intend to drive the real bridge with a real bridge token."
+        )
+
+
 def main() -> int:
+    _require_live_run_opt_in()
     parser = argparse.ArgumentParser(description="Live ENG-R03 end-to-end runner")
     parser.add_argument("--case", default=None, help="single fixture case_id")
     parser.add_argument("--unit", default="mm", help="native length unit")

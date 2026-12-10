@@ -1,0 +1,6 @@
+# CDT_Engineer development/test dependencies (never installed on deploy nodes).
+# Install with: python -m pip install -r requirements.txt -r requirements-dev.txt -c requirements.constraints.txt
+pytest>=8,<9
+pytest-asyncio>=0.23,<1
+# Declared (IA-07): calibration/pipeline tests read image dimensions via PIL.
+Pillow>=10,<13

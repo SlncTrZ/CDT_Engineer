@@ -14,7 +14,7 @@ GitHub [source releases](https://github.com/SlncTrZ/CDT_Engineer/releases) are n
 
 ## Managed `.227` deployment
 
-The managed service is `cdt-engineer.service`, running an immutable wheel built from exact tag `v.0.2.0` and serving authenticated Streamable HTTP at `http://127.0.0.1:8813/mcp`. Direct Gateway-adapter acceptance discovers all 19 tools with zero normalized drift, and live Gateway routing is active over authenticated Streamable HTTP.
+The managed service is the systemd **user** unit `cdt-engineer.service` (`systemctl --user`, not the system instance), running an immutable wheel built from exact tag `v.0.2.1` and serving authenticated Streamable HTTP at `http://127.0.0.1:8813/mcp`. Direct Gateway-adapter acceptance discovers all 19 tools with zero normalized drift. Gateway routing reaches it over authenticated Streamable HTTP when the provider is registered in the Owner Console. The `cdt-engineer` binary defaults to port 8010; 8813 is the port the managed `.227` service is configured to listen on.
 
 ## Upgrade and rollback
 
