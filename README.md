@@ -25,9 +25,11 @@ client at the installed `cdt-engineer` binary:
 ```bash
 git clone https://github.com/SlncTrZ/CDT_Engineer.git
 cd CDT_Engineer
-git checkout v.0.2.1
+git checkout main
 python -m pip install .
 ```
+
+> Note: `main` is unreleased past tag `v.0.2.1` — the fixes on `main` are not in any release yet. The managed `.227` service still runs the `v.0.2.1` build; see [Release and deployment](docs/RELEASE_AND_DEPLOYMENT.md).
 
 ### Claude Desktop (`claude_desktop_config.json`)
 

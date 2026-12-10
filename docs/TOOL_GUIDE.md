@@ -37,6 +37,15 @@ A successful CAD mutation is execution evidence, not an engineering PASS.
 
 ## Public tools
 
+### Naming conventions
+
+Tool names follow `<domain>_<action>[_<target>]` (`get` / `assess` / `check` / `resolve`). Four documented exceptions keep shorter established names; they are part of the alpha7 contract and are not renamed:
+
+- `help` — the identity and discovery entrypoint (bare name by convention).
+- `system_status` — provider runtime identity (`status` reads as the action here).
+- `system_capabilities` — the capability map (`capabilities` reads as the action here).
+- `artifact_manifest` — builds the artifact evidence manifest (`manifest` is the product noun).
+
 ### Identity and contract
 
 - `help` — current provider guide, contract fingerprint and capability summary.

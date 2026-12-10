@@ -72,80 +72,118 @@ _ENGINE_MAP_FILES = {
 _TOOL_DESCRIPTIONS = {
     "execution_environment_assess": (
         "Assess caller-collected environment/runtime snapshots against explicit identity, version, "
-        "capability and freshness requirements; never discover, repair or start infrastructure."
+        "capability and freshness requirements; never discover, repair or start infrastructure. "
+        "Side-effects: None. Read-only assessment of caller-supplied snapshots; it never touches infrastructure. "
+        "Disambiguation: The only tool that classifies execution-environment readiness; it assesses snapshots the caller supplies and never discovers, repairs, or starts anything itself."
     ),
     "help": (
         "Return the current CDT_Engineer provider contract, operating boundary, tool guidance, and "
-        "capability summary without mutating engineering or CAD state."
+        "capability summary without mutating engineering or CAD state. "
+        "Side-effects: None. Read-only contract, boundary, and capability summary. "
+        "Disambiguation: The discovery entrypoint — the only tool that returns the full provider contract and tool guide; use system_status for runtime identity and system_capabilities for the capability map."
     ),
     "system_status": (
         "Report the Engineering OS provider runtime identity and source-package availability; this "
-        "does not claim that any external CAD executor is installed or ready."
+        "does not claim that any external CAD executor is installed or ready. "
+        "Side-effects: None. Read-only runtime identity report. "
+        "Disambiguation: Reports the provider's own runtime identity and source packages only; it says nothing about executor readiness (use execution_environment_assess) or the capability map (use system_capabilities)."
     ),
     "system_capabilities": (
         "Return the deterministic engineering assessment capabilities exposed by this provider and "
-        "explicitly declare native CAD mutation as outside the provider boundary."
+        "explicitly declare native CAD mutation as outside the provider boundary. "
+        "Side-effects: None. Read-only capability map. "
+        "Disambiguation: The capability map, not a status report (use system_status) and not an assessment (use the assess/check tools); it declares native CAD mutation out of scope."
     ),
     "profile_get": (
         "Read one version-controlled public Agent Profile by domain identifier so a model can plan "
-        "against canonical stages without inventing a private workflow."
+        "against canonical stages without inventing a private workflow. "
+        "Side-effects: None. Read-only profile read. "
+        "Disambiguation: Reads a profile; evaluating it is profile_assess."
     ),
     "engine_map_get": (
         "Read one public software engine map by software identifier; source expectations remain "
-        "non-runtime evidence and current executor capabilities must still be discovered separately."
+        "non-runtime evidence and current executor capabilities must still be discovered separately. "
+        "Side-effects: None. Read-only engine-map read. "
+        "Disambiguation: Reads a static capability map for autocad, sketchup, and solidworks; assessing live executor readiness is execution_environment_assess."
     ),
     "profile_assess": (
         "Evaluate one Agent Profile using caller-supplied runtime capability facts, stage checks, "
-        "dependency states, and deliverable evidence without invoking any native CAD engine."
+        "dependency states, and deliverable evidence without invoking any native CAD engine. "
+        "Side-effects: None. Read-only profile evaluation. "
+        "Disambiguation: Evaluates a profile against supplied facts; fetching the profile is profile_get, and it never invokes a native CAD engine."
     ),
     "dependency_assess": (
         "Apply the release-scope dependency policy to explicit semantic dependency states and return "
-        "typed blockers or a recommended lower release target without silently downgrading."
+        "typed blockers or a recommended lower release target without silently downgrading. "
+        "Side-effects: None. Read-only dependency assessment. "
+        "Disambiguation: The only tool that applies the release-scope dependency policy; transitive impact across dependencies is impact_assess."
     ),
     "catalog_resolve": (
         "Resolve required semantic engineering assets against an explicit native mapping, current "
-        "registry evidence, and released runtime capability without selecting proxy substitutions."
+        "registry evidence, and released runtime capability without selecting proxy substitutions. "
+        "Side-effects: None. Read-only catalog resolution. "
+        "Disambiguation: Binds required assets to verified registry evidence without substituting proxies; required-item coverage is completeness_check."
     ),
     "completeness_check": (
         "Check required-item implementation and verification coverage using the domain-neutral "
-        "completeness invariant; omitted or unverified required content blocks release."
+        "completeness invariant; omitted or unverified required content blocks release. "
+        "Side-effects: None. Read-only completeness check. "
+        "Disambiguation: Checks required-item coverage; layer-level occlusion is layer_ledger_check and the final release gate is release_bundle_check."
     ),
     "layer_ledger_check": (
         "Compare a frozen layered source ledger with final implementation evidence so occluded, off, "
-        "or background requirements cannot disappear silently during reconstruction."
+        "or background requirements cannot disappear silently during reconstruction. "
+        "Side-effects: None. Read-only ledger comparison. "
+        "Disambiguation: The layered-ledger check specifically; general required-item coverage is completeness_check."
     ),
     "human_deliverable_check": (
         "Assess release-aware human-readable deliverable requirements, reviewer independence, "
-        "revision freshness, hard gates, and quality findings without inferring discipline content."
+        "revision freshness, hard gates, and quality findings without inferring discipline content. "
+        "Side-effects: None. Read-only deliverable assessment. "
+        "Disambiguation: Assesses human-readable deliverables and reviewer independence; machine QA aggregation is qa_check."
     ),
     "qa_check": (
         "Aggregate independent checker findings against the current artifact hash and return a "
-        "release-oriented verdict while rejecting stale evidence and unresolved major findings."
+        "release-oriented verdict while rejecting stale evidence and unresolved major findings. "
+        "Side-effects: None. Read-only finding aggregation. "
+        "Disambiguation: Aggregates independent checker findings into a verdict; the final machine release gate is release_bundle_check."
     ),
     "artifact_manifest": (
         "Build a deterministic engineering artifact evidence manifest from caller-supplied SHA-256 "
-        "identity, source hashes, version bindings, and reopen status; no file is modified."
+        "identity, source hashes, version bindings, and reopen status; no file is modified. "
+        "Side-effects: None. Read-only manifest construction from caller-supplied hashes; no file is modified. "
+        "Disambiguation: Builds the manifest from hashes the caller supplies; detecting later staleness is evidence_stale_check."
     ),
     "evidence_stale_check": (
         "Compare recorded artifact evidence with the current artifact SHA-256 and report whether the "
-        "evidence is stale after a later mutation or artifact replacement."
+        "evidence is stale after a later mutation or artifact replacement. "
+        "Side-effects: None. Read-only staleness comparison. "
+        "Disambiguation: Detects stale evidence; building the manifest itself is artifact_manifest."
     ),
     "observation_assess": (
         "Assess independent read-back evidence against the expected semantic/native identity, exact "
-        "revision and deterministic state without trusting the producing mutation receipt."
+        "revision and deterministic state without trusting the producing mutation receipt. "
+        "Side-effects: None. Read-only read-back assessment. "
+        "Disambiguation: Assesses read-back evidence independently of the mutation receipt; transitive downstream impact is impact_assess."
     ),
     "impact_assess": (
         "Compute deterministic transitive dependency impact and verify revision-bound evidence "
-        "freshness so affected downstream artifacts cannot reuse stale PASS evidence."
+        "freshness so affected downstream artifacts cannot reuse stale PASS evidence. "
+        "Side-effects: None. Read-only impact computation. "
+        "Disambiguation: Computes transitive impact across dependencies; single-artifact staleness is evidence_stale_check and dependency policy is dependency_assess."
     ),
     "architecture_structural_interface_assess": (
         "Assess the bounded Building Architecture to Building Structural handoff contract using "
-        "current source revisions, explicit units/frame, conflict ownership and evidence."
+        "current source revisions, explicit units/frame, conflict ownership and evidence. "
+        "Side-effects: None. Read-only handoff-contract assessment. "
+        "Disambiguation: The only cross-discipline tool, scoped to the Architecture-to-Structural handoff; all other assessments are single-discipline."
     ),
     "release_bundle_check": (
         "Apply the final machine release gate to current verified source hashes, exact Engineer/runtime "
         "identity, current artifact hashes, reopen/seal state, independent Checker evidence and "
-        "recovery-negative-test evidence."
+        "recovery-negative-test evidence. "
+        "Side-effects: None. Read-only final release gate. "
+        "Disambiguation: The final machine release gate; it consumes QA verdicts but does not aggregate checker findings itself (use qa_check)."
     ),
 }
 

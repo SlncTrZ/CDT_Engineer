@@ -1,5 +1,11 @@
 # Changelog — CDT_Engineer
 
+## [Unreleased]
+
+- TDQS: add `Side-effects:` and `Disambiguation:` statements to all 19 tool descriptions; extend the boundary test to assert `readOnlyHint` for all 19 tools.
+- Docs: correct the provider version in the lifecycle contract (`0.2.0` → `0.2.1`); clarify that the execution-environment and standards-governance headers carry per-document versions; state the gateway de-registration (live off 2026-12-10) and that `main` is unreleased past tag `v.0.2.1`.
+- Correction (2026-12-10): the provider has no Glama page or grade; the "Glama TDQS Grade A" wording in the 0.2.1 entry below was inaccurate. The parameter half is verified (64/64 parameters carry detailed typed Field descriptions).
+
 ## [0.2.1] — 2026-10-23
 
 - Add OSI-approved MIT License and update repository package metadata.

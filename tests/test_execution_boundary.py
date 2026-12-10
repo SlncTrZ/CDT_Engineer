@@ -20,8 +20,13 @@ async def test_catalog_excludes_infrastructure_lifecycle():
     async with Client(create_mcp(Settings(auth_token=""))) as client:
         tools = {tool.name: tool for tool in await client.list_tools()}
     assert RETIRED.isdisjoint(tools)
-    assert tools["execution_environment_assess"].annotations.readOnlyHint is True
     assert len(tools) == 19
+    assert all(
+        tool.annotations.readOnlyHint is True for tool in tools.values()
+    ), "all 19 tools must be read-only (TDQS P1)"
+    for name, tool in tools.items():
+        assert "Side-effects:" in (tool.description or ""), name
+        assert "Disambiguation:" in (tool.description or ""), name
 
 
 def test_product_has_no_controller_executable_or_client():

@@ -1,7 +1,7 @@
 # Execution Lifecycle Ownership
 
 > Documentation class: PUBLIC_CONTRACT
-> Contract: 0.2.0 · Updated: 2026-10-07 13:45 (Asia/Ho_Chi_Minh) · Status: alpha7 boundary.
+> Contract: `cdt-engineer-v1-alpha7` · Provider: `0.2.1` · Updated: 2026-12-10 (Asia/Ho_Chi_Minh) · Status: alpha7 boundary.
 
 ## Ownership
 
@@ -24,7 +24,7 @@ in their independently assigned repositories.
 
 ## Alpha7 compatibility
 
-Provider `0.2.0`, contract `cdt-engineer-v1-alpha7`, exposes 19 tools:
+Provider `0.2.1`, contract `cdt-engineer-v1-alpha7`, exposes 19 tools:
 18 existing engineering tools with unchanged callable schemas plus
 `execution_environment_assess`.
 

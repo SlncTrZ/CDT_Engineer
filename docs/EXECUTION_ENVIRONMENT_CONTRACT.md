@@ -2,7 +2,7 @@
 
 > Documentation class: PUBLIC_CONTRACT
 
-Version: 0.2.0 · Updated: 2026-10-07 13:45 (Asia/Ho_Chi_Minh) · Status: Engineering OS Step-0 baseline.
+Document version: 0.2.0 · Updated: 2026-10-07 13:45 (Asia/Ho_Chi_Minh) · Status: Engineering OS Step-0 baseline. Applies to provider `0.2.1`, contract `cdt-engineer-v1-alpha7`.
 
 ## Purpose
 
