@@ -12,7 +12,7 @@ CDT_Engineer tổ chức công việc kỹ thuật cho Agent: Design Basis, doma
 tiêu chuẩn, workflow, kiểm tra độc lập và bằng chứng bàn giao.
 Native CAD/DCC execution do các CDT-* providers đảm nhiệm.
 
-Provider `0.2.1` · Contract `cdt-engineer-v1-alpha7` · 19 MCP tools.
+Provider `0.2.2` · Contract `cdt-engineer-v1-alpha7` · 19 MCP tools.
 
 ---
 
@@ -29,7 +29,7 @@ git checkout main
 python -m pip install .
 ```
 
-> Note: `main` is unreleased past tag `v.0.2.1` — the fixes on `main` are not in any release yet. The managed `.227` service still runs the `v.0.2.1` build; see [Release and deployment](docs/RELEASE_AND_DEPLOYMENT.md).
+> Note: `main` is released as tag `v.0.2.2`. The managed `.227` service still runs the `v.0.2.1` build; see [Release and deployment](docs/RELEASE_AND_DEPLOYMENT.md).
 
 ### Claude Desktop (`claude_desktop_config.json`)
 

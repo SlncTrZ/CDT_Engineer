@@ -2,7 +2,7 @@
 
 > Documentation class: PUBLIC_POLICY
 
-Document version: 0.2.0 · Updated: 2026-09-12 · Scope: TCVN / QCVN / ISO / IEC / ASME and other normative or project-controlled sources. Applies to provider `0.2.1`, contract `cdt-engineer-v1-alpha7`.
+Document version: 0.2.0 · Updated: 2026-09-12 · Scope: TCVN / QCVN / ISO / IEC / ASME and other normative or project-controlled sources. Applies to provider `0.2.2`, contract `cdt-engineer-v1-alpha7`.
 
 This policy defines standards identity, access, applicability, derived engineering rules and historical reproducibility. It does not assert that any particular edition applies or that a design/model complies merely because a standard is present in the registry.
 
