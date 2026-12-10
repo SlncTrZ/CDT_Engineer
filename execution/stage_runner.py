@@ -3,7 +3,8 @@ Wing: code | Topic: stage-runner | Updated: 2026-09-14 10:28
 """
 from __future__ import annotations
 
-from typing import Mapping
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 from execution.dual_quality_gate import assess_dual_quality_gate
 from execution.incremental_construction import assess_incremental_receipts

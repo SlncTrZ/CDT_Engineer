@@ -1,6 +1,7 @@
 """Contract checks for concrete software operating guides."""
 import unittest
 from pathlib import Path
+
 ROOT=Path(__file__).resolve().parents[1]
 class SoftwareGuideTests(unittest.TestCase):
  def test_guides_exist_and_cover_required_contract_sections(self):

@@ -4,12 +4,12 @@ import math
 from unittest.mock import patch
 
 import pytest
-
-from execution.planspec import validate_plan_spec
-from execution.plan_review import review_plan_spec
-from execution.plan_compiler import compile_plan_spec
-from execution.source_calibration import calibrate_plan_source
 from test_plan_review_gates_20260917 import _valid_arch_spec
+
+from execution.plan_compiler import compile_plan_spec
+from execution.plan_review import review_plan_spec
+from execution.planspec import validate_plan_spec
+from execution.source_calibration import calibrate_plan_source
 
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), -float("inf")])

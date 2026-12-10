@@ -3,8 +3,13 @@
 Wing: code | Topic: foundation-validation | Updated: 2026-09-12 20:42
 """
 from __future__ import annotations
-import json,re,subprocess,sys
+
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
+
 from jsonschema import Draft202012Validator
 
 ROOT=Path(__file__).resolve().parents[1]

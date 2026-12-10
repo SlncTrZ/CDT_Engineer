@@ -45,7 +45,7 @@ def validate_grid(grid: Mapping) -> dict:
         axes[key]=values
         if len(values)!=len(set(values)):
             reasons.append(f'duplicate_{key}_axis_position')
-        if any(b<=a for a,b in zip(values,values[1:])):
+        if any(b<=a for a,b in zip(values,values[1:],strict=False)):
             reasons.append(f'{key}_axes_not_strictly_ascending')
     return {
         'result':'fail' if reasons else 'pass',

@@ -1,5 +1,6 @@
 """Regression cases for real progress instead of one-shot or fake reveals."""
 import unittest
+
 from execution.incremental_construction import assess_incremental_receipts
 
 STAGES=["carcass", "first_door", "first_handle", "finish"]

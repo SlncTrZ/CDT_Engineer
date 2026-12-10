@@ -3,13 +3,11 @@ from __future__ import annotations
 
 import copy
 import json
-import math
 import unittest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from domains.building_architecture.guards import validate_casework_input_package
 from domains.building_architecture.geometry_planner import (
     GeometryPlanError,
     MeshBudget,
@@ -17,6 +15,7 @@ from domains.building_architecture.geometry_planner import (
     plan_profile_sweep,
     sample_circular_arc,
 )
+from domains.building_architecture.guards import validate_casework_input_package
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "domains" / "building-architecture" / "skills" / "interior-casework-layout"

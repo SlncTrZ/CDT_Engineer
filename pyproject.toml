@@ -58,4 +58,8 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP", "B"]
-ignore = ["E501"]
+# E501: long lines are accepted (docs/tables). E701/E702: compact one-liner
+# statements are the established style of this codebase, especially in tests
+# and guard one-liners; reformatting ~177 of them would churn the tree for no
+# behaviour or readability gain. Revisit if the style convention changes.
+ignore = ["E501", "E701", "E702"]

@@ -11,11 +11,11 @@ from domains.site_reconstruction.guards import (
     validate_nested_graph,
 )
 
-I=[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]
+IDENTITY_4X4=[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]
 
 class AffineGuardTests(unittest.TestCase):
     def test_identity_is_valid_right_handed(self):
-        r=inspect_affine(I,'m','m')
+        r=inspect_affine(IDENTITY_4X4,'m','m')
         self.assertEqual('pass',r['result'])
         self.assertAlmostEqual(1.0,r['determinant_3x3'])
         self.assertFalse(r['reflection'])
@@ -48,7 +48,7 @@ class AffineGuardTests(unittest.TestCase):
 
     def test_compose_identity_preserves_xyz(self):
         point=[1.0,2.0,3.0]
-        self.assertEqual(point,apply_affine_point(compose_affine(I),point))
+        self.assertEqual(point,apply_affine_point(compose_affine(IDENTITY_4X4),point))
 
     def test_nested_transform_preserves_and_translates_nonzero_z(self):
         t=[1,0,0,10, 0,1,0,20, 0,0,1,30, 0,0,0,1]
@@ -63,21 +63,21 @@ class AffineGuardTests(unittest.TestCase):
 class RegistrationGuardTests(unittest.TestCase):
     def test_collinear_controls_block(self):
         pts=[{'source':[0,0,0],'target':[0,0,0]},{'source':[1,0,0],'target':[1,0,0]},{'source':[2,0,0],'target':[2,0,0]}]
-        r=evaluate_registration(I,pts,[{'source':[0,1,0],'target':[0,1,0]}],{'status':'approved','value':0.01,'unit':'m','source_ref':'P','approved_by':'R'},'m')
+        r=evaluate_registration(IDENTITY_4X4,pts,[{'source':[0,1,0],'target':[0,1,0]}],{'status':'approved','value':0.01,'unit':'m','source_ref':'P','approved_by':'R'},'m')
         self.assertEqual('fail',r['result'])
         self.assertIn('degenerate_controls',r['reason_codes'])
 
     def test_unresolved_tolerance_is_unknown_not_pass(self):
         pts=[{'source':[0,0,0],'target':[0,0,0]},{'source':[1,0,0],'target':[1,0,0]},{'source':[0,1,0],'target':[0,1,0]}]
         tol={'status':'unresolved','value':None,'unit':'m','source_ref':None,'approved_by':None}
-        r=evaluate_registration(I,pts,[{'source':[1,1,0],'target':[1,1,0]}],tol,'m')
+        r=evaluate_registration(IDENTITY_4X4,pts,[{'source':[1,1,0],'target':[1,1,0]}],tol,'m')
         self.assertEqual('unknown',r['result'])
         self.assertEqual(0.0,r['max_control_residual'])
 
     def test_holdout_above_approved_tolerance_blocks(self):
         pts=[{'source':[0,0,0],'target':[0,0,0]},{'source':[1,0,0],'target':[1,0,0]},{'source':[0,1,0],'target':[0,1,0]}]
         tol={'status':'approved','value':0.01,'unit':'m','source_ref':'P','approved_by':'R'}
-        r=evaluate_registration(I,pts,[{'source':[1,1,0],'target':[1.02,1,0]}],tol,'m')
+        r=evaluate_registration(IDENTITY_4X4,pts,[{'source':[1,1,0],'target':[1.02,1,0]}],tol,'m')
         self.assertEqual('fail',r['result'])
         self.assertGreater(r['max_holdout_residual'],0.01)
 
@@ -85,7 +85,7 @@ class RegistrationGuardTests(unittest.TestCase):
         pts=[{'source':[0,0,0],'target':[0,0,0]},{'source':[1,0,0],'target':[1,0,0]},{'source':[0,1,0],'target':[0,1,0]}]
         tol={'status':'approved','value':0.01,'unit':'m','source_ref':'P','approved_by':'R'}
         with self.assertRaises(GuardInputError):
-            evaluate_registration(I,pts,[{'source':[1,1,0],'target':[math.nan,1,0]}],tol,'m')
+            evaluate_registration(IDENTITY_4X4,pts,[{'source':[1,1,0],'target':[math.nan,1,0]}],tol,'m')
 
 
 class RegistrationSyntheticRegressionTests(unittest.TestCase):
@@ -97,7 +97,7 @@ class RegistrationSyntheticRegressionTests(unittest.TestCase):
         ]
         holdouts=[{'source':[5.0,5.0,0.0],'target':[5.0,5.0,0.0]}]
         tol={'status':'unresolved','value':None,'unit':'m','source_ref':None,'approved_by':None}
-        r=evaluate_registration(I,controls,holdouts,tol,'m')
+        r=evaluate_registration(IDENTITY_4X4,controls,holdouts,tol,'m')
         self.assertEqual('unknown',r['result'])
         self.assertAlmostEqual(0.0,r['max_control_residual'])
         self.assertAlmostEqual(0.0,r['max_holdout_residual'])

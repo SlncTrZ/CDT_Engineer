@@ -3,7 +3,7 @@ Wing: code | Topic: release-scope | Updated: 2026-09-12 19:46
 """
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 RELEASE_CLASSES=(
     'concept',

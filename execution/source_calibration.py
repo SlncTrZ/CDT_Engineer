@@ -4,8 +4,9 @@ Wing: code | Topic: source-calibration | Updated: 2026-09-18 01:00
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 _VERDICTS = {"CALIBRATED", "CONTRADICTORY", "NEEDS_ANCHOR", "INVALID_SOURCE"}
 _FEATURE_KINDS = {"point", "polyline"}

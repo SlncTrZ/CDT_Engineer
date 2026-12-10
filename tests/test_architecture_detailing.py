@@ -1,7 +1,10 @@
 """Deterministic tests for release-aware architectural detail completeness."""
 import unittest
 
-from domains.building_architecture.detailing import required_details_for_release, evaluate_detail_inventory
+from domains.building_architecture.detailing import (
+    evaluate_detail_inventory,
+    required_details_for_release,
+)
 
 
 class ArchitectureDetailingTests(unittest.TestCase):

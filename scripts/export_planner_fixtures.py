@@ -151,7 +151,7 @@ def main() -> None:
     heights = [0.0, 30.0, 60.0, 100.0]
     sections = [
         [[-h, -h, z], [h, -h, z], [h, h, z], [-h, h, z]]
-        for h, z in zip(halves, heights)
+        for h, z in zip(halves, heights, strict=True)
     ]
     recipe = plan_loft_mesh(sections)
     areas = [(2.0 * h) ** 2 for h in halves]

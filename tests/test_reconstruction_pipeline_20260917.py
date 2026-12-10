@@ -6,7 +6,9 @@ from __future__ import annotations
 import hashlib
 import json
 import unittest
+
 from source_inventory_fixture import freeze_test_source
+
 from execution.plan_compiler import compile_plan_spec
 from execution.provenance_release import assess_provenance_release, build_chunk_receipt
 from execution.source_calibration import calibrate_plan_source
@@ -145,7 +147,7 @@ class TestReconstructionPipelineBenchmarkM(unittest.TestCase):
         executor = _SimulatedAutocadLaneExecutor()
         self.assertTrue(executor.SIMULATED)
         for chunk in compiled.chunks:
-            observed = executor.execute(chunk)
+            executor.execute(chunk)
             read_back = executor.read_back(chunk)
             self.assertEqual(read_back["feature_ids"], chunk["feature_ids"])
             self.assertEqual(read_back["feature_count"], len(chunk["feature_ids"]))

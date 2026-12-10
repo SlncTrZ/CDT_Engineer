@@ -1,11 +1,10 @@
 """Lane A native/runtime contract regression tests.
 Wing: code | Topic: native-runtime-acceptance | Updated: 2026-09-12 22:45
 """
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 import yaml
-
 
 ROOT = Path(__file__).resolve().parents[1]
 

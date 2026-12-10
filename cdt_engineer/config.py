@@ -22,7 +22,7 @@ class Settings:
     allow_remote_http: bool = False
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             auth_token=os.getenv("CDT_ENGINEER_AUTH_TOKEN", ""),
             allow_remote_http=_env_bool("CDT_ENGINEER_ALLOW_REMOTE_HTTP", False),

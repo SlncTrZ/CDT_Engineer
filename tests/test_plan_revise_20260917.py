@@ -4,7 +4,9 @@ Wing: code | Topic: plan-revise-loop | Updated: 2026-09-18 04:00
 from __future__ import annotations
 
 import unittest
+
 from source_inventory_fixture import freeze_test_source
+
 from execution.plan_revise import plan_fingerprint, revise_plan_spec
 
 

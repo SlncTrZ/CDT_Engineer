@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import unittest
+
 from execution.source_calibration import calibrate_plan_source
 
 # IA-07: self-contained tracked fixture (600x800). The real customer reference

@@ -3,8 +3,9 @@ import math
 import unittest
 
 from domains.guard_primitives import GuardInputError, convert_value, finite_number, unit_ratio
-from domains.site_reconstruction.guards import GuardInputError as SiteGuardInputError
 from domains.mechanical_reconstruction.guards import GuardInputError as MechanicalGuardInputError
+from domains.site_reconstruction.guards import GuardInputError as SiteGuardInputError
+
 
 class SharedGuardPrimitiveTests(unittest.TestCase):
     def test_domains_share_one_guard_input_error_type(self):

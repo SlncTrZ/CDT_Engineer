@@ -4,7 +4,9 @@ Wing: code | Topic: plan-review-gates | Updated: 2026-09-18 00:05
 from __future__ import annotations
 
 import unittest
+
 from source_inventory_fixture import freeze_test_source
+
 from execution.plan_review import review_plan_spec
 
 

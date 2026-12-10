@@ -4,7 +4,9 @@ Wing: code | Topic: pipeline-recovery-integration | Updated: 2026-09-18 02:40
 from __future__ import annotations
 
 import unittest
+
 from source_inventory_fixture import freeze_test_source
+
 from execution.chunk_recovery import (
     chunk_to_recovery_params,
     execute_chunk_with_recovery,

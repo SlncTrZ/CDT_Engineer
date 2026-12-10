@@ -6,9 +6,9 @@ not a CAD kernel and does not call SketchUp/native APIs.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from domains.guard_primitives import finite_number
 

@@ -7,8 +7,9 @@ import copy
 import hashlib
 import json
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any, Mapping
+from typing import Any
 
 from execution.plan_review import review_plan_spec
 from execution.planspec import validate_plan_spec

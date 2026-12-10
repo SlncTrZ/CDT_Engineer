@@ -5,10 +5,10 @@ fabricated tolerances or hidden geometry assumptions.
 """
 from __future__ import annotations
 
-import math
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 from domains.guard_primitives import GuardInputError, finite_number, unit_ratio
+
 
 def evaluate_dimension(nominal: float, measured: float, tolerance: Mapping, unit: str) -> dict:
     """Evaluate one independent dimension without inventing tolerance."""

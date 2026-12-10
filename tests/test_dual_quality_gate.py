@@ -1,6 +1,6 @@
 """Regression tests: visual polish and technical integrity are independently required."""
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from execution.dual_quality_gate import assess_dual_quality_gate
 

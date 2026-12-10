@@ -11,7 +11,6 @@ from domains.building_structural.interfaces import evaluate_architecture_structu
 from domains.building_structural.standards import evaluate_standard_applicability
 from domains.guard_primitives import GuardInputError
 
-
 INTERFACE_CONTEXT={
     'current_revisions':{
         'building-architecture':'arch-r4',

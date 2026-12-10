@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import unittest
 
-from domains.guard_primitives import GuardInputError
 from domains.laser_2d3d_assembly.guards import (
     evaluate_cross_slot_dfm,
     evaluate_cut_contour,

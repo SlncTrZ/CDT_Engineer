@@ -3,7 +3,8 @@ Wing: code | Topic: qa-checker | Updated: 2026-09-12 14:47
 """
 from __future__ import annotations
 
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
+
 from execution.artifact_evidence import evidence_is_stale
 
 _RESULTS={'pass','fail','unknown','not_applicable'}

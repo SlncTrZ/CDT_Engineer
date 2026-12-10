@@ -90,7 +90,8 @@ class BuildingInteriorFitoutTests(unittest.TestCase):
             self.assertTrue((SKILL/name).is_file(),name)
         schema=json.loads((SKILL/'inputs.schema.json').read_text(encoding='utf-8'))
         Draft202012Validator.check_schema(schema)
-        evidence=lambda value: {'status':'specified','value':value,'source_ref':'drawing-A3','approved_by':None}
+        def evidence(value):
+            return {'status':'specified','value':value,'source_ref':'drawing-A3','approved_by':None}
         fixture={
             'schema_version':'0.2.0',
             'system_id':'kitchen-01',

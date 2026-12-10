@@ -4,7 +4,9 @@ Wing: code | Topic: provenance-release | Updated: 2026-09-18 01:15
 from __future__ import annotations
 
 import unittest
+
 from source_inventory_fixture import freeze_test_source
+
 from execution.plan_compiler import compile_plan_spec
 from execution.provenance_release import assess_provenance_release, build_chunk_receipt
 

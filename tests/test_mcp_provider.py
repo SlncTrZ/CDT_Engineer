@@ -10,7 +10,6 @@ from cdt_engineer.config import Settings
 from cdt_engineer.contract_identity import CONTRACT_VERSION, PUBLIC_TOOL_COUNT
 from cdt_engineer.server import _TOOL_DESCRIPTIONS, _validate_http_launch, create_mcp
 
-
 EXPECTED_TOOLS = {
     "execution_environment_assess",
 

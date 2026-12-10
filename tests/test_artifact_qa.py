@@ -4,6 +4,7 @@ import unittest
 from execution.artifact_evidence import artifact_manifest, evidence_is_stale
 from execution.qa_checker import checker_verdict
 
+
 class ArtifactEvidenceTests(unittest.TestCase):
  def test_manifest_binds_identity_and_versions(self):
   m=artifact_manifest(run_id='r1',artifact_id='a1',sha256='a'*64,source_hashes=['b'*64],versions={'domain':'0.2.0'},reopened=True)
@@ -47,6 +48,7 @@ class ExternalArtifactHashTests(unittest.TestCase):
  def test_engine_neutral_file_hash_is_deterministic(self):
   import tempfile
   from pathlib import Path
+
   from execution.artifact_evidence import sha256_file
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'artifact.bin'; p.write_bytes(b'CDT-Engineer')

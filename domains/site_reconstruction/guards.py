@@ -6,7 +6,7 @@ native CAD/DCC APIs and they do not invent project tolerances.
 from __future__ import annotations
 
 import math
-from typing import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 from domains.guard_primitives import GuardInputError, finite_number, unit_ratio
 

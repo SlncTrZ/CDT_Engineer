@@ -53,7 +53,6 @@ def evaluate_material_intake(
         or c_raw is None
     )
 
-    reasons: list[str] = []
     if is_unknown:
         if release_target in {"technical_draft", "design_review", "fabrication_candidate"}:
             return {

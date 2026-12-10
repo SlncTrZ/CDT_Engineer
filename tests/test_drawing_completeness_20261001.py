@@ -4,11 +4,12 @@ from __future__ import annotations
 import copy
 import unittest
 
+from source_inventory_fixture import freeze_test_source
+from test_plan_review_gates_20260917 import _valid_arch_spec
+
 from execution.plan_compiler import compile_plan_spec
 from execution.plan_review import review_plan_spec
 from execution.source_calibration import calibrate_plan_source
-from source_inventory_fixture import freeze_test_source
-from test_plan_review_gates_20260917 import _valid_arch_spec
 
 
 class DrawingCompletenessAcceptance(unittest.TestCase):

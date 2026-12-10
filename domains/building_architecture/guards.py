@@ -46,7 +46,7 @@ def validate_levels(levels: Sequence[Mapping]) -> dict:
         reasons.append('duplicate_level_id')
     if len(elevations)!=len(set(elevations)):
         reasons.append('duplicate_level_elevation')
-    if any(b<=a for a,b in zip(elevations,elevations[1:])):
+    if any(b<=a for a,b in zip(elevations,elevations[1:],strict=False)):
         reasons.append('levels_not_strictly_ascending')
     return {
         'result':'fail' if reasons else 'pass',
