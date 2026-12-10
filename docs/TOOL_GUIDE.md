@@ -48,9 +48,19 @@ Tool names follow `<domain>_<action>[_<target>]` (`get` / `assess` / `check` / `
 
 ### Identity and contract
 
-- `help` — current provider guide, contract fingerprint and capability summary.
+- `help(tool_filter?)` — current provider guide, contract fingerprint and capability summary, plus the `tools` catalog (all 19 public tool names). Pass `tool_filter` to list only tools and capabilities whose names contain the substring (case-insensitive).
 - `system_status` — provider runtime identity and available public source packages.
-- `system_capabilities` — deterministic Engineering OS capabilities and explicit native-execution refusal.
+- `system_capabilities(tool_filter?)` — deterministic Engineering OS capabilities and explicit native-execution refusal. Pass `tool_filter` to return only capability rows whose keys contain the substring (case-insensitive).
+
+### Tool discovery
+
+Tiered discovery, narrowest first:
+
+1. `help(tool_filter="...")` — catalog: the `tools` list of public tool names plus the matching capability rows.
+2. `system_capabilities(tool_filter="...")` — capability rows only, for the tools that matched.
+3. Call the named assessment tool directly.
+
+`tool_filter` is a case-insensitive substring match on tool names (and, for `help`, on capability keys); an empty filter returns the full catalog. `public_tool_count` (19) and `contract_hash` always describe the full static contract, never the filtered view.
 
 ### Execution environment assessment
 

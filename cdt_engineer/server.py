@@ -80,7 +80,7 @@ _TOOL_DESCRIPTIONS = {
         "Return the current CDT_Engineer provider contract, operating boundary, tool guidance, and "
         "capability summary without mutating engineering or CAD state. "
         "Side-effects: None. Read-only contract, boundary, and capability summary. "
-        "Disambiguation: The discovery entrypoint — the only tool that returns the full provider contract and tool guide; use system_status for runtime identity and system_capabilities for the capability map."
+        "Disambiguation: The discovery entrypoint — the only tool that returns the full provider contract and tool guide; use system_status for runtime identity and system_capabilities for the capability map. Pass tool_filter to list only tools and capabilities whose names contain the substring (case-insensitive)."
     ),
     "system_status": (
         "Report the Engineering OS provider runtime identity and source-package availability; this "
@@ -92,7 +92,7 @@ _TOOL_DESCRIPTIONS = {
         "Return the deterministic engineering assessment capabilities exposed by this provider and "
         "explicitly declare native CAD mutation as outside the provider boundary. "
         "Side-effects: None. Read-only capability map. "
-        "Disambiguation: The capability map, not a status report (use system_status) and not an assessment (use the assess/check tools); it declares native CAD mutation out of scope."
+        "Disambiguation: The capability map, not a status report (use system_status) and not an assessment (use the assess/check tools); it declares native CAD mutation out of scope. Pass tool_filter to return only capabilities whose keys contain the substring (case-insensitive)."
     ),
     "profile_get": (
         "Read one version-controlled public Agent Profile by domain identifier so a model can plan "
@@ -272,7 +272,25 @@ def _capabilities() -> dict[str, dict[str, Any]]:
     return result
 
 
-def _help_payload() -> dict[str, Any]:
+def _filter_tool_names(names: list[str], tool_filter: str | None) -> list[str]:
+    """Return only the tool names containing tool_filter (case-insensitive)."""
+    if not tool_filter:
+        return list(names)
+    needle = tool_filter.lower()
+    return [name for name in names if needle in name.lower()]
+
+
+def _filter_capability_map(
+    capabilities: dict[str, dict[str, Any]], tool_filter: str | None
+) -> dict[str, dict[str, Any]]:
+    """Return only the capability rows whose keys contain tool_filter (case-insensitive)."""
+    if not tool_filter:
+        return dict(capabilities)
+    needle = tool_filter.lower()
+    return {key: row for key, row in capabilities.items() if needle in key.lower()}
+
+
+def _help_payload(tool_filter: str | None = None) -> dict[str, Any]:
     content, digest = contract_material()
     return {
         "provider_name": "cdt-engineer",
@@ -284,7 +302,10 @@ def _help_payload() -> dict[str, Any]:
         "execution_model": EXECUTION_MODEL,
         "updated_at": UPDATED_AT,
         "authentication": "Bearer token required for HTTP transport; credentials are never returned",
-        "capabilities": _capabilities(),
+        # public_tool_count and contract_hash always describe the full static
+        # contract; tool_filter narrows only the tools/capabilities listings.
+        "tools": _filter_tool_names(sorted(_TOOL_DESCRIPTIONS), tool_filter),
+        "capabilities": _filter_capability_map(_capabilities(), tool_filter),
         "content": content,
     }
 
@@ -415,8 +436,13 @@ def create_mcp(settings: Settings | None = None) -> FastMCP:
         return decorate
 
     @provider_tool(tags={"identity", "read"})
-    async def help() -> dict[str, Any]:
-        return _help_payload()
+    async def help(
+        tool_filter: Annotated[
+            str | None,
+            Field(description="Optional case-insensitive substring filter on tool names and capability keys"),
+        ] = None,
+    ) -> dict[str, Any]:
+        return _help_payload(tool_filter)
 
     @provider_tool(tags={"identity", "read"})
     async def system_status() -> dict[str, Any]:
@@ -448,13 +474,18 @@ def create_mcp(settings: Settings | None = None) -> FastMCP:
         }
 
     @provider_tool(tags={"identity", "read"})
-    async def system_capabilities() -> dict[str, Any]:
+    async def system_capabilities(
+        tool_filter: Annotated[
+            str | None,
+            Field(description="Optional case-insensitive substring filter on capability keys"),
+        ] = None,
+    ) -> dict[str, Any]:
         return {
             "provider": "cdt-engineer",
             "contract_version": CONTRACT_VERSION,
             "public_tool_count": PUBLIC_TOOL_COUNT,
             "execution_model": EXECUTION_MODEL,
-            "capabilities": _capabilities(),
+            "capabilities": _filter_capability_map(_capabilities(), tool_filter),
         }
 
     @provider_tool(tags={"environment", "assessment", "read"})
