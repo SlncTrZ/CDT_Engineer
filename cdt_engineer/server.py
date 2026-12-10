@@ -6,15 +6,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import sys
+import time
 from importlib import resources
 from pathlib import Path
 from typing import Annotated, Any
-from pydantic import Field
 
 import yaml
 from fastmcp import FastMCP
 from fastmcp.server.auth import StaticTokenVerifier
 from fastmcp.server.middleware import Middleware, MiddlewareContext
+from pydantic import Field
 
 try:
     from fastmcp.tools.tool import ToolResult  # type: ignore[import-not-found,import-untyped]
@@ -47,6 +50,8 @@ from .contract_identity import (
     contract_hash,
     contract_material,
 )
+
+logger = logging.getLogger("cdt_engineer.server")
 
 _LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
 _HTTP_TRANSPORTS = {"http", "sse", "streamable-http"}
@@ -275,17 +280,33 @@ class ProviderErrorMiddleware(Middleware):
     """Convert expected engineering/provider failures into stable MCP errors."""
 
     async def on_call_tool(self, context: MiddlewareContext, call_next):
+        # Minimal operational logging: tool name + duration + error kind only.
+        # Arguments and payloads are NEVER logged (they may carry caller data).
+        started = time.perf_counter()
+        tool_name = context.message.name
         if context.message.arguments and "reason" in context.message.arguments:
             context.message.arguments = {
                 k: v for k, v in context.message.arguments.items() if k != "reason"
             }
         try:
-            return await call_next(context)
+            result = await call_next(context)
         except Exception as exc:
             classified = _classify_error(exc)
             if classified is None:
+                logger.warning(
+                    "tool_call tool=%s duration_ms=%.1f outcome=unclassified_error error_kind=%s",
+                    tool_name,
+                    (time.perf_counter() - started) * 1000,
+                    type(exc).__name__,
+                )
                 raise
             kind, extra, message = classified
+            logger.warning(
+                "tool_call tool=%s duration_ms=%.1f outcome=%s",
+                tool_name,
+                (time.perf_counter() - started) * 1000,
+                kind,
+            )
             if (
                 context.message.name == "execution_environment_assess"
                 and kind == "validation_error"
@@ -303,6 +324,12 @@ class ProviderErrorMiddleware(Middleware):
                 },
                 is_error=True,
             )
+        logger.info(
+            "tool_call tool=%s duration_ms=%.1f outcome=ok",
+            tool_name,
+            (time.perf_counter() - started) * 1000,
+        )
+        return result
 
 
 def create_mcp(settings: Settings | None = None) -> FastMCP:
@@ -313,7 +340,7 @@ def create_mcp(settings: Settings | None = None) -> FastMCP:
             tokens={
                 settings.auth_token: {
                     "client_id": "cdt-engineer-client",
-                    "scopes": ["mcp:read", "mcp:write"],
+                    "scopes": ["mcp:read"],  # read-only provider: least privilege
                 }
             }
         )
@@ -328,6 +355,9 @@ def create_mcp(settings: Settings | None = None) -> FastMCP:
             "then feed measured execution evidence back into CDT_Engineer checks."
         ),
     )
+    # NOTE: private FastMCP API — no public equivalent as of fastmcp 3.4.8.
+    # Keep fastmcp pinned and run tests/test_mcp_provider.py as a smoke gate
+    # before any FastMCP upgrade; migrate to a public API when one exists.
     app._mcp_server.version = __version__
     app.add_middleware(ProviderErrorMiddleware())
 
@@ -403,13 +433,13 @@ def create_mcp(settings: Settings | None = None) -> FastMCP:
 
     @provider_tool(tags={"source", "read"})
     async def profile_get(
-        domain_id: Annotated[str, Field(description="Canonical domain identifier (e.g. 'building_architecture', 'building_structural')")],
+        domain_id: Annotated[str, Field(description="Canonical domain identifier (e.g. 'building-architecture', 'building-structural')")],
     ) -> dict[str, Any]:
         return {"domain_id": domain_id, "profile": _load_profile(domain_id)}
 
     @provider_tool(tags={"source", "read"})
     async def engine_map_get(
-        software_id: Annotated[str, Field(description="Canonical software identifier (e.g. 'autocad', 'blender', 'kicad', 'sketchup', 'solidworks')")],
+        software_id: Annotated[str, Field(description="Canonical software identifier (e.g. 'autocad', 'sketchup', 'solidworks')")],
     ) -> dict[str, Any]:
         return {"software_id": software_id, "engine_map": _load_engine_map(software_id)}
 
@@ -621,6 +651,8 @@ async def _guarded_run_async(transport=None, *args, **kwargs):
     return await _original_run_async(transport, *args, **kwargs)
 
 
+# NOTE: monkey-patched to enforce the HTTP auth guard on every run path; see
+# the private-API note in create_mcp — migrate to a public hook when available.
 mcp.run_async = _guarded_run_async
 
 
@@ -630,6 +662,22 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8010)
     args = parser.parse_args()
+
+    # Log to stderr only: stdout is the MCP channel on stdio transport.
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        stream=sys.stderr,
+    )
+    logger.info(
+        "boot provider=cdt-engineer version=%s contract=%s tools=%d transport=%s host=%s port=%d",
+        __version__,
+        CONTRACT_VERSION,
+        PUBLIC_TOOL_COUNT,
+        args.transport,
+        args.host,
+        args.port,
+    )
 
     if args.transport in _HTTP_TRANSPORTS:
         _validate_http_launch(mcp._cdt_settings, args.host)  # type: ignore[attr-defined]
